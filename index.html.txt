@@ -1,0 +1,815 @@
+<template>
+  <div class="homepage-container">
+    <header class="nav-header">
+      <div class="nav-content">
+        <div class="logo-area">
+          <div class="logo-icon">C</div>
+          <span class="logo-text">多元智业</span>
+        </div>
+        <el-menu mode="horizontal" default-active="1" class="custom-menu" :ellipsis="false">
+          <el-menu-item index="1">首页</el-menu-item>
+          <el-menu-item index="2">企业</el-menu-item>
+          <el-menu-item index="3">产品</el-menu-item>
+          <el-menu-item index="4">供需</el-menu-item>
+          <el-menu-item index="5">驾驶舱</el-menu-item>
+        </el-menu>
+        <div class="user-actions">
+          <el-link :underline="false">张敢敢</el-link>
+          <el-divider direction="vertical" />
+          <el-link :underline="false">退出</el-link>
+          <el-button type="primary" size="small" class="btn-publish">发布需求</el-button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-section">
+      <div class="search-box-wrapper">
+        <div class="search-input-group">
+          <el-select v-model="searchType" placeholder="找企业" class="search-type-select">
+            <el-option label="找企业" value="company" />
+            <el-option label="找产品" value="product" />
+          </el-select>
+          <input type="text" placeholder="输入需求关键词" class="native-search-input" />
+          <button class="search-submit-btn">查一下</button>
+        </div>
+        <div class="hot-search">
+          <span class="hot-label">热门搜索：</span>
+          <el-link :underline="false" class="hot-item">湖北软件企业有哪些？</el-link>
+          <el-link :underline="false" class="hot-item">数据决策分析相关产品</el-link>
+        </div>
+      </div>
+
+      <div class="promo-banner-grid">
+        <div class="promo-card trial-card">
+          <div class="trial-info">
+            <h3><el-icon><Cpu /></el-icon> 免费试用中心</h3>
+            <p>60+款严选免费试用，服务期最长体验1个月</p>
+            <el-button type="primary" size="small">立即前往</el-button>
+          </div>
+          <div class="trial-decoration"></div>
+        </div>
+
+        <div class="promo-card business-card" v-for="(item, index) in promoItems" :key="index">
+          <div class="card-header-row">
+            <span class="biz-title">{{ item.title }}</span>
+            <el-tag size="small" effect="dark" type="danger" v-if="item.isHot">hot</el-tag>
+            <span class="biz-badge" :class="item.badgeType">{{ item.badgeText }}</span>
+          </div>
+          <p class="biz-company">{{ item.company }}</p>
+          <div class="biz-tags">
+            <el-tag size="small" v-for="tag in item.tags" :key="tag" effect="plain" type="info">{{ tag }}</el-tag>
+          </div>
+          <div class="biz-footer">
+            <span class="price-range" v-if="item.price">{{ item.price }}</span>
+            <span class="location-text"><el-icon><Location /></el-icon> 湖北</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-container company-section">
+      <div class="section-title-block">
+        <h2>优秀企业推荐</h2>
+        <el-button class="more-btn" size="small">更多企业 <el-icon><ArrowRight /></el-icon></el-button>
+      </div>
+
+      <el-row :gutter="24" class="card-grid">
+        <el-col :span="8" v-for="(comp, idx) in companies" :key="idx">
+          <el-card shadow="hover" class="company-card">
+            <div class="comp-header">
+              <div class="comp-logo-placeholder" :style="{ backgroundColor: comp.logoBg }">
+                <el-icon :size="24" color="#fff"><OfficeBuilding /></el-icon>
+              </div>
+              <span class="comp-status-tag" :class="comp.statusClass">{{ comp.status }}</span>
+            </div>
+            <h4 class="comp-name">{{ comp.name }}</h4>
+            <div class="comp-tags">
+              <span class="type-tag">{{ comp.type }}</span>
+              <span class="industry-tag" v-for="tag in comp.industries" :key="tag">{{ tag }}</span>
+            </div>
+            <div class="comp-meta">
+              <div class="meta-item"><el-icon><Calendar /></el-icon> {{ comp.date }}</div>
+              <div class="meta-item text-ellipsis"><el-icon><Location /></el-icon> {{ comp.address }}</div>
+            </div>
+          </el-card>
+        </el-col>
+      </el-row>
+    </section>
+
+    <section class="section-container news-section">
+      <div class="section-title-block">
+        <h2>商业快讯</h2>
+        <el-button class="more-btn" size="small">更多快讯 <el-icon><ArrowRight /></el-icon></el-button>
+      </div>
+
+      <div class="news-layout-box">
+        <div class="news-sidebar">
+          <div 
+            v-for="tab in newsTabs" 
+            :key="tab.key" 
+            class="sidebar-item" 
+            :class="{ active: activeNewsTab === tab.key }"
+            @click="activeNewsTab = tab.key"
+          >
+            {{ tab.name }}
+          </div>
+        </div>
+        <div class="news-list-content">
+          <div class="news-item" v-for="(news, nIdx) in newsList" :key="nIdx">
+            <div class="news-meta-header">
+              <span class="news-badge" :class="news.tagClass">{{ news.tag }}</span>
+              <span class="news-tag-secondary">重拟</span>
+              <span class="news-time"><el-icon><Clock /></el-icon> {{ news.time }}</span>
+              <span class="news-views"><el-icon><View /></el-icon> {{ news.views }}</span>
+            </div>
+            <h3 class="news-title">{{ news.title }}</h3>
+            <p class="news-summary">{{ news.summary }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="infrastructure-section">
+      <h2 class="infra-title">安全合规的全国基础设施</h2>
+      <div class="infra-stats-grid">
+        <div class="stat-box">
+          <div class="stat-number">1,286<span class="arrow-up">↑</span></div>
+          <div class="stat-label">入驻企业</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">3,856<span class="arrow-up">↑</span></div>
+          <div class="stat-label">产品服务</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">1,286<span class="arrow-up">↑</span></div>
+          <div class="stat-label">供需信息</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <div class="footer-content">
+        <div class="footer-left">
+          <div class="footer-logo">
+            <div class="logo-icon-s">C</div>
+            <span>多元智业</span>
+          </div>
+          <p class="footer-desc">赋能行业生态多元化数字转型生态平台，为企业解决需求缺口，为优秀服务商提供商业机会。</p>
+          <p class="copyright">友情链接： 腾讯企业数字化能力小系统  |  © 2026 多元智业平台 保留所有权利</p>
+        </div>
+        <div class="footer-right">
+          <div class="footer-nav-col">
+            <h4>平台导航</h4>
+            <el-link :underline="false">企业广场</el-link>
+            <el-link :underline="false">产品中心</el-link>
+            <el-link :underline="false">供需大厅</el-link>
+            <el-link :underline="false">驾驶舱系统</el-link>
+          </div>
+          <div class="footer-nav-col">
+            <h4>帮助支持</h4>
+            <el-link :underline="false">常见问题</el-link>
+            <el-link :underline="false">意见反馈</el-link>
+            <el-link :underline="false">服务指南</el-link>
+            <el-link :underline="false">隐私政策</el-link>
+            <el-link :underline="false">广告管理</el-link>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="fixed-contact-bar">
+      <el-icon><Headset /></el-icon>
+      <span>联系我们</span>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { 
+  Cpu, Location, ArrowRight, OfficeBuilding, 
+  Calendar, Clock, View, Headset 
+} from '@element-plus/icons-vue'
+
+// 搜索选择状态
+const searchType = ref('company')
+const activeNewsTab = ref('all')
+
+// 模拟顶部横条推荐数据
+const promoItems = ref([
+  {
+    title: '金叶阳光',
+    isHot: true,
+    badgeText: '重拟',
+    badgeType: 'badge-orange',
+    company: '楚恒数智科技（武汉）有限公司',
+    tags: ['提供评估', '设备租凭'],
+    location: '湖北'
+  },
+  {
+    title: '行政执法涉案物资可视化看板云平台',
+    isHot: false,
+    badgeText: '国汉',
+    badgeType: 'badge-blue',
+    company: '楚恒数智科技（武汉）有限公司',
+    tags: ['提供评估', '设备租凭'],
+    location: '湖北'
+  },
+  {
+    title: '可视化数据服务',
+    isHot: false,
+    badgeText: '国汉',
+    badgeType: 'badge-blue',
+    company: '楚恒数智科技（武汉）有限公司',
+    tags: ['提供评估', '设备租凭'],
+    price: '30-40万元',
+    location: '湖北'
+  }
+])
+
+// 模拟优秀企业数据
+const companies = ref([
+  { name: '楚恒数智科技（武汉）有限公司', status: '经营中', statusClass: 'status-running', type: '企业', industries: ['设备制造', '软件和信息技术服务业', '系统集成'], date: '2021-07-09', address: '湖北省武汉市江岸区金桥大道6号', logoBg: '#10b981' },
+  { name: '湖北吉青肥料科技有限公司', status: '经营中', statusClass: 'status-running', type: '企业', industries: ['农业机械', '物资研发制造和批发', '检测技术'], date: '2021-07-09', address: '湖北省武汉市江岸区金桥大道6号', logoBg: '#3b82f6' },
+  { name: '湖北新业建筑装饰工程有限公司', status: '经营中', statusClass: 'status-running', type: '企业', industries: ['建筑装潢', '装饰材质研发制造', '机构技术'], date: '2021-07-09', address: '湖北省武汉市江岸区金桥大道6号', logoBg: '#10b981' },
+  { name: '武汉香格里大酒店有限公司', status: '外资', statusClass: 'status-foreign', type: '企业', industries: ['销售礼品', '住宅装饰和装修设计', '销售工艺'], date: '2021-07-01', address: '湖北省武汉市江汉区建设大道700号', logoBg: '#f59e0b' },
+  { name: '湖北金叶阳光离壁型检测有限公司', status: '外资', statusClass: 'status-foreign', type: '企业', industries: ['检测服务', '医疗器械、制药专用设备设计', '销售工艺'], date: '2021-07-01', address: '湖北省武汉市江汉区建设大道700号', logoBg: '#ef4444' },
+  { name: '楚恒数智科技（武汉）有限公司', status: '外资', statusClass: 'status-foreign', type: '企业', industries: ['销售礼品', '住宅装饰和装修设计', '销售工艺'], date: '2021-07-01', address: '湖北省武汉市江汉区建设大道700号', logoBg: '#6366f1' }
+])
+
+// 商业快讯侧边栏分类
+const newsTabs = ref([
+  { name: '全部', key: 'all' },
+  { name: '政策解读', key: 'policy' },
+  { name: '行业动态', key: 'industry' },
+  { name: '市场公示', key: 'market' },
+  { name: '企业动态', key: 'company' },
+  { name: '展会活动', key: 'exhibition' }
+])
+
+// 商业快讯数据列表
+const newsList = ref([
+  { tag: '政策解读', tagClass: 'tag-policy', title: '国家发布烟草多元化企业的扶持政策。', summary: '监察改革等国家各部委近期进一步加大对传统烟草多元化转型的支持力度,国家局印发专门意见明确发布《关于推进烟草行业多元化企业高质量发展的指导意见》,明确提出到2027年...', time: '1日前发布', views: '4364阅读' },
+  { tag: '行业动态', tagClass: 'tag-industry', title: '烟草行业多元化转型加速', summary: '2026年烟草行业多元化改革进入深水区，各大烟草企业加速布局跨界投资机遇...', time: '1日前发布', views: '4364阅读' },
+  { tag: '汇率收益', tagClass: 'tag-exchange', title: '11云产投集团与华为签署数字化转型战略合作协议', summary: '5月8日，云产投集团与华为技术有限公司在深圳签署数字化战略合作协议。双方将在企业信息化建设、智能制造等领域展开深度联合、框架协议。作为网络依托在云计算、人工智能、5G等领域的全栈优势，为云产投集团提供完整的数字化转型解决方案，项目总投资超5亿元...', time: '1日前发布', views: '4364阅读' },
+  { tag: '政策解读', tagClass: 'tag-policy', title: '国家发布烟草多元化企业的扶持政策。', summary: '最新政策表明国家将进一步加大对烟草多元化转型的支持力度,国家局印发专门意见明确发布《关于推进烟草行业多元化企业高质量发展的指导意见》,明确提出到2027年...', time: '1日前发布', views: '4364阅读' }
+])
+</script>
+
+<style scoped>
+/* 全局基础重置与色调 */
+.homepage-container {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f6f9fc;
+  color: #333;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 1. 顶部导航栏样式 */
+.nav-header {
+  background-color: #1e3a8a;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.nav-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 20px;
+}
+.logo-area {
+  display: flex;
+  align-items: center;
+  margin-right: 40px;
+}
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  background-color: #ffffff;
+  color: #1e3a8a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  margin-right: 8px;
+}
+.logo-text {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.custom-menu {
+  background: transparent !important;
+  border-bottom: none !important;
+  flex: 1;
+}
+.custom-menu :deep(.el-menu-item) {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 15px;
+  border-bottom: none !important;
+}
+.custom-menu :deep(.el-menu-item.is-active) {
+  color: #ffffff !important;
+  font-weight: bold;
+  position: relative;
+}
+.custom-menu :deep(.el-menu-item.is-active::after) {
+  content: "";
+  position: absolute;
+  bottom: 12px;
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 2px;
+}
+.user-actions {
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+.user-actions :deep(.el-link) {
+  color: rgba(255,255,255,0.9);
+}
+.user-actions :deep(.el-divider) {
+  border-color: rgba(255,255,255,0.3);
+}
+.btn-publish {
+  background-color: #2563eb;
+  border: none;
+  margin-left: 15px;
+  padding: 8px 16px;
+}
+
+/* 2. 主视觉头部区域（深蓝渐变背景） */
+.hero-section {
+  background: linear-gradient(180deg, #1e3a8a 0%, #3b82f6 40%, #eff6ff 100%);
+  padding: 50px 0 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.search-box-wrapper {
+  width: 100%;
+  max-width: 800px;
+  text-align: left;
+  margin-bottom: 45px;
+}
+.search-input-group {
+  display: flex;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 5px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+.search-type-select {
+  width: 110px;
+}
+.search-type-select :deep(.el-input__wrapper) {
+  box-shadow: none !important;
+  border-right: 1px solid #e5e7eb;
+  border-radius: 0;
+}
+.native-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0 15px;
+  font-size: 15px;
+}
+.search-submit-btn {
+  background-color: #ea580c;
+  color: white;
+  border: none;
+  padding: 0 30px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.search-submit-btn:hover {
+  background-color: #d97706;
+}
+.hot-search {
+  margin-top: 12px;
+  font-size: 13px;
+  padding-left: 5px;
+}
+.hot-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+.hot-item {
+  color: #ffffff !important;
+  margin-right: 15px;
+  opacity: 0.9;
+}
+.hot-item:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* 横条促销栅格 */
+.promo-banner-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+.promo-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 110px;
+}
+.trial-card {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+  position: relative;
+}
+.trial-info h3 {
+  margin: 0 0 6px;
+  color: #1e40af;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.trial-info p {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #60a5fa;
+}
+.business-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.business-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+.card-header-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.biz-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-ellipsis: scroll;
+  flex: 1;
+}
+.biz-badge {
+  font-size: 11px;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+.badge-orange { background: #ffedd5; color: #ea580c; }
+.badge-blue { background: #e0f2fe; color: #0284c7; }
+
+.biz-company {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0 0 8px;
+}
+.biz-tags {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.biz-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #9ca3af;
+}
+.price-range {
+  color: #f97316;
+  font-weight: bold;
+}
+
+/* 3. 通用板块结构样式 */
+.section-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+.section-title-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.section-title-block h2 {
+  font-size: 24px;
+  color: #111827;
+  font-weight: 600;
+  position: relative;
+  margin: 0;
+}
+.more-btn {
+  border-radius: 20px;
+  color: #6b7280;
+}
+
+/* 优秀企业卡片细节 */
+.company-card {
+  border-radius: 12px !important;
+  border: none !important;
+  margin-bottom: 20px;
+}
+.comp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.comp-logo-placeholder {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.comp-status-tag {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.status-running { background: #e8f5e9; color: #2e7d32; }
+.status-foreign { background: #fff3e0; color: #ef6c00; }
+
+.comp-name {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  color: #1f2937;
+  font-weight: 600;
+}
+.comp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+  min-height: 24px;
+}
+.type-tag {
+  background-color: #2563eb;
+  color: white;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+.industry-tag {
+  background-color: #f3f4f6;
+  color: #4b5563;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+.comp-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #9ca3af;
+  border-top: 1px solid #f3f4f6;
+  padding-top: 12px;
+}
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.text-ellipsis {
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 4. 商业快讯模块结构 */
+.news-layout-box {
+  display: flex;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  overflow: hidden;
+}
+.news-sidebar {
+  width: 160px;
+  background-color: #f8fafc;
+  border-right: 1px solid #f1f5f9;
+  padding: 12px 0;
+}
+.sidebar-item {
+  padding: 14px 24px;
+  font-size: 14px;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.sidebar-item:hover, .sidebar-item.active {
+  color: #2563eb;
+  font-weight: 600;
+  background-color: #eff6ff;
+}
+.news-list-content {
+  flex: 1;
+  padding: 10px 30px;
+}
+.news-item {
+  padding: 20px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+.news-item:last-child {
+  border-bottom: none;
+}
+.news-meta-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+.news-badge {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.tag-policy { background: #dbeafe; color: #1e40af; }
+.tag-industry { background: #fef3c7; color: #92400e; }
+.tag-exchange { background: #e0f2fe; color: #0369a1; }
+
+.news-tag-secondary {
+  border: 1px solid #d1d5db;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 10px;
+}
+.news-title {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  color: #111827;
+  font-weight: 600;
+}
+.news-summary {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+/* 5. 底部大数字看板区 */
+.infrastructure-section {
+  background: linear-gradient(180deg, #eef2f6 0%, #dbeafe 100%);
+  padding: 60px 0;
+  text-align: center;
+}
+.infra-title {
+  font-size: 22px;
+  color: #1e3a8a;
+  font-weight: 600;
+  margin-bottom: 40px;
+}
+.infra-stats-grid {
+  display: flex;
+  justify-content: center;
+  gap: 120px;
+}
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.stat-number {
+  font-size: 42px;
+  font-weight: 700;
+  color: #4f46e5;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  align-items: flex-start;
+}
+.arrow-up {
+  font-size: 20px;
+  color: #818cf8;
+  margin-left: 2px;
+  margin-top: 6px;
+}
+.stat-label {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+/* 6. 页脚 Footer 样式 */
+.app-footer {
+  background-color: #0f172a;
+  color: #94a3b8;
+  padding: 50px 0 30px;
+  font-size: 13px;
+}
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+}
+.footer-left {
+  max-width: 500px;
+}
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+.logo-icon-s {
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  color: #0f172a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+.footer-desc {
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+.copyright {
+  font-size: 12px;
+  color: #64748b;
+}
+.footer-right {
+  display: flex;
+  gap: 8px;
+}
+.footer-nav-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-nav-col h4 {
+  color: #fff;
+  font-size: 14px;
+  margin: 0 0 6px 0;
+}
+.footer-nav-col :deep(.el-link) {
+  color: #94a3b8;
+  justify-content: flex-start;
+  font-size: 13px;
+}
+.footer-nav-col :deep(.el-link:hover) {
+  color: #fff;
+}
+
+/* 悬浮联系条 */
+.fixed-contact-bar {
+  position: fixed;
+  right: 0;
+  top: 45%;
+  width: 32px;
+  background-color: #2563eb;
+  color: white;
+  padding: 15px 4px;
+  border-radius: 8px 0 0 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: -2px 4px 12px rgba(0,0,0,0.1);
+}
+</style>

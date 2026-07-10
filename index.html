@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多元智业 - 首页</title>
+  <!-- Google Fonts for better rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* 像素级复刻与样式重置 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #ffffff;
+      color: #333333;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    ul, ol {
+      list-style: none;
+    }
+
+    /* 布局容器 */
+    .container {
+      width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* 1. 顶部导航栏 */
+    .header-nav {
+      background-color: #1b355a; /* 深蓝色 */
+      height: 60px;
+      line-height: 60px;
+      color: #ffffff;
+    }
+    .header-container {
+      width: 1200px;
+      margin: 0 auto;
+      display: table;
+    }
+    .logo-section {
+      display: table-cell;
+      vertical-align: middle;
+      width: 160px;
+    }
+    .logo-wrapper {
+      display: inline-flex;
+      align-items: center;
+    }
+    .logo-icon-circle {
+      width: 26px;
+      height: 26px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      display: inline-block;
+      position: relative;
+      margin-right: 8px;
+    }
+    .logo-icon-circle::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border: 3px solid #1b355a;
+      border-radius: 50%;
+      top: 4px;
+      left: 4px;
+    }
+    .logo-text {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+    .nav-links {
+      display: table-cell;
+      vertical-align: middle;
+      padding-left: 20px;
+    }
+    .nav-item {
+      display: inline-block;
+      margin-right: 32px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-item.active {
+      color: #ffffff;
+      font-weight: 500;
+    }
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #ffffff;
+      border-radius: 1px;
+    }
+    .user-section {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: right;
+      font-size: 13px;
+    }
+    .user-name {
+      color: rgba(255, 255, 255, 0.9);
+      margin-right: 12px;
+      cursor: pointer;
+    }
+    .logout-btn {
+      color: rgba(255, 255, 255, 0.6);
+      margin-right: 16px;
+      cursor: pointer;
+    }
+    .publish-btn {
+      background-color: #2b6ce6;
+      color: #ffffff;
+      border: none;
+      padding: 5px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-block;
+      line-height: 20px;
+    }
+
+    /* 2. Hero 主视觉与搜索区 */
+    .hero-section {
+      background: linear-gradient(180deg, #1b355a 0%, #295393 45%, #427cd3 85%, #f4f7fc 100%);
+      padding: 60px 0 40px 0;
+      text-align: center;
+    }
+    .search-container {
+      width: 760px;
+      margin: 0 auto;
+    }
+    .search-bar {
+      background: #ffffff;
+      border-radius: 4px;
+      height: 46px;
+      display: table;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .search-dropdown {
+      display: table-cell;
+      width: 100px;
+      vertical-align: middle;
+      border-right: 1px solid #eef1f6;
+      font-size: 14px;
+      color: #333333;
+      cursor: pointer;
+      position: relative;
+      text-align: center;
+    }
+    .search-dropdown::after {
+      content: '';
+      display: inline-block;
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid #666666;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .search-input-cell {
+      display: table-cell;
+      vertical-align: middle;
+      padding: 0 15px;
+    }
+    .search-input-cell input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      color: #333333;
+    }
+    .search-input-cell input::placeholder {
+      color: #b0b8c4;
+    }
+    .search-btn-cell {
+      display: table-cell;
+      width: 90px;
+      vertical-align: middle;
+    }
+    .search-submit-btn {
+      width: 100%;
+      height: 46px;
+      background-color: #ff9900;
+      color: #ffffff;
+      border: none;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .hot-searches {
+      text-align: left;
+      margin-top: 10px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+    .hot-searches span {
+      margin-right: 15px;
+    }
+    .hot-searches a {
+      color: #ffffff;
+      margin-right: 20px;
+    }
+
+    /* 顶部推荐卡片格行 */
+    .top-cards-row {
+      width: 1200px;
+      margin: 50px auto 0 auto;
+      display: table;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 16px 0;
+    }
+    .top-card-cell {
+      display: table-cell;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 16px;
+      text-align: left;
+      vertical-align: top;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+    .trial-center-card {
+      background: linear-gradient(135deg, #eef5ff 0%, #dce9ff 100%);
+      position: relative;
+    }
+    .trial-title {
+      font-size: 15px;
+      color: #2b6ce6;
+      font-weight: bold;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+    }
+    .trial-title svg {
+      width: 16px;
+      height: 16px;
+      margin-right: 6px;
+      fill: #2b6ce6;
+    }
+    .trial-desc {
+      font-size: 11px;
+      color: #7095d3;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .trial-action-btn {
+      background-color: #2b6ce6;
+      color: #ffffff;
+      border: none;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .trial-illustration {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 60px;
+      height: 60px;
+      opacity: 0.8;
+    }
+
+    /* 数据推荐卡片样式 */
+    .biz-card-header {
+      margin-bottom: 6px;
+    }
+    .biz-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #222222;
+      display: inline-block;
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .tag-hot {
+      background-color: #ff4d4f;
+      color: #ffffff;
+      font-size: 10px;
+      padding: 0 4px;
+      border-radius: 2px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .tag-type-orange {
+      border: 1px solid #ff9900;
+      color: #ff9900;
+      font-size: 10px;
+      padding: 0 4px;
+      border-radius: 2px;
+      float: right;
+      margin-top: 2px;
+    }
+    .tag-type-blue {
+      border: 1px solid #40a9ff;
+      color: #40a9ff;
+      font-size: 10px;
+      padding: 0 4px;
+      border-radius: 2px;
+      float: right;
+      margin-top: 2px;
+    }
+    .biz-subtitle {
+      font-size: 12px;
+      color: #8c8c8c;
+      margin-bottom: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .biz-labels {
+      margin-bottom: 12px;
+    }
+    .label-pill {
+      display: inline-block;
+      background: #f5f5f5;
+      color: #595959;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 2px;
+      margin-right: 6px;
+    }
+    .biz-footer {
+      font-size: 11px;
+      color: #a0a0a0;
+      border-top: 1px dashed #f0f0f0;
+      padding-top: 8px;
+    }
+    .biz-price {
+      color: #ff6600;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .biz-loc {
+      float: right;
+    }
+
+    /* 3. 优秀企业推荐模块 */
+    .section-wrapper {
+      padding: 45px 0;
+      background-color: #f8fafc;
+    }
+    .section-header {
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #111111;
+      text-align: center;
+    }
+    .more-link-btn {
+      position: absolute;
+      right: 0;
+      top: 4px;
+      border: 1px solid #d9d9d9;
+      background: #ffffff;
+      padding: 3px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      color: #666666;
+      cursor: pointer;
+    }
+    .company-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 20px;
+    }
+    .company-card {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      border: 1px solid #edf1f6;
+      position: relative;
+    }
+    .comp-top-row {
+      margin-bottom: 12px;
+    }
+    .comp-logo-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 4px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .comp-status-badge {
+      float: right;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 2px;
+      margin-top: 10px;
+    }
+    .status-active {
+      background-color: #e6f7ff;
+      color: #1890ff;
+    }
+    .status-foreign {
+      background-color: #f9f0ff;
+      color: #722ed1;
+    }
+    .comp-name {
+      font-size: 15px;
+      font-weight: bold;
+      color: #262626;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .comp-tags {
+      margin-bottom: 15px;
+      height: 22px;
+      overflow: hidden;
+    }
+    .tag-main {
+      background-color: #2b6ce6;
+      color: #ffffff;
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: 2px;
+      margin-right: 6px;
+    }
+    .tag-sub {
+      background-color: #f0f5ff;
+      color: #2b6ce6;
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: 2px;
+      margin-right: 6px;
+    }
+    .comp-meta-info {
+      border-top: 1px solid #f0f0f0;
+      padding-top: 10px;
+      font-size: 12px;
+      color: #8c8c8c;
+    }
+    .comp-date {
+      display: inline-block;
+    }
+    .comp-addr {
+      float: right;
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 4. 商业快讯模块 */
+    .news-section-wrapper {
+      padding: 45px 0;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef3fa 100%);
+    }
+    .news-box-layout {
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.02);
+      display: table;
+      width: 100%;
+      overflow: hidden;
+    }
+    .news-sidebar {
+      display: table-cell;
+      width: 140px;
+      background-color: #f5f7fa;
+      border-right: 1px solid #eaedf2;
+      vertical-align: top;
+      padding: 10px 0;
+    }
+    .sidebar-menu-item {
+      padding: 12px 20px;
+      font-size: 13px;
+      color: #555555;
+      cursor: pointer;
+    }
+    .sidebar-menu-item.active {
+      background-color: #ffffff;
+      color: #2b6ce6;
+      font-weight: bold;
+      border-left: 3px solid #2b6ce6;
+      padding-left: 17px;
+    }
+    .news-list-pane {
+      display: table-cell;
+      vertical-align: top;
+      padding: 15px 25px;
+    }
+    .news-item-row {
+      border-bottom: 1px solid #f0f2f5;
+      padding: 15px 0;
+    }
+    .news-item-row:last-child {
+      border-bottom: none;
+    }
+    .news-item-meta {
+      font-size: 12px;
+      color: #8c8c8c;
+      margin-bottom: 6px;
+    }
+    .news-badge-primary {
+      background-color: #e6f7ff;
+      color: #1890ff;
+      padding: 1px 5px;
+      border-radius: 2px;
+      margin-right: 8px;
+    }
+    .news-badge-orange {
+      background-color: #fff7e6;
+      color: #fa8c16;
+      padding: 1px 5px;
+      border-radius: 2px;
+      margin-right: 8px;
+    }
+    .news-badge-purple {
+      background-color: #f9f0ff;
+      color: #722ed1;
+      padding: 1px 5px;
+      border-radius: 2px;
+      margin-right: 8px;
+    }
+    .news-badge-secondary {
+      border: 1px solid #d9d9d9;
+      color: #595959;
+      padding: 0 4px;
+      border-radius: 2px;
+      margin-right: 12px;
+    }
+    .news-time {
+      margin-right: 15px;
+    }
+    .news-title-text {
+      font-size: 15px;
+      font-weight: bold;
+      color: #222222;
+      margin-bottom: 6px;
+    }
+    .news-excerpt {
+      font-size: 12px;
+      color: #666666;
+      line-height: 1.6;
+    }
+
+    /* 5. 全国基础设施区 */
+    .infra-section {
+      background: linear-gradient(180deg, #f2f6fc 0%, #e1ecfa 100%);
+      padding: 50px 0;
+      text-align: center;
+    }
+    .infra-main-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1b355a;
+      margin-bottom: 35px;
+    }
+    .infra-counters {
+      display: flex;
+      justify-content: center;
+      gap: 160px;
+    }
+    .counter-item {
+      text-align: center;
+    }
+    .counter-num {
+      font-size: 38px;
+      font-weight: bold;
+      color: #556ee6;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+    .counter-num span {
+      font-size: 18px;
+      color: #7f95f7;
+      margin-left: 2px;
+    }
+    .counter-lbl {
+      font-size: 13px;
+      color: #555555;
+      margin-top: 6px;
+    }
+
+    /* 6. 底部 Footer */
+    .site-footer {
+      background-color: #111625;
+      color: #8492a6;
+      padding: 45px 0 25px 0;
+      font-size: 12px;
+    }
+    .footer-table {
+      display: table;
+      width: 100%;
+      border-bottom: 1px solid #222a3d;
+      padding-bottom: 30px;
+      margin-bottom: 20px;
+    }
+    .footer-left-col {
+      display: table-cell;
+      width: 65%;
+      vertical-align: top;
+      padding-right: 40px;
+    }
+    .footer-logo-row {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+    }
+    .footer-logo-circle {
+      width: 20px;
+      height: 20px;
+      background: #ffffff;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .footer-intro-text {
+      line-height: 1.8;
+      color: #6c7a93;
+      margin-bottom: 20px;
+    }
+    .footer-links-row {
+      color: #4e5d78;
+    }
+    .footer-links-row a {
+      color: #6c7a93;
+      margin-left: 5px;
+    }
+    .footer-right-col {
+      display: table-cell;
+      width: 35%;
+      vertical-align: top;
+    }
+    .footer-nav-grid {
+      display: flex;
+      justify-content: flex-end;
+      gap: 60px;
+    }
+    .footer-nav-group h4 {
+      color: #ffffff;
+      font-size: 13px;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .footer-nav-group ul li {
+      margin-bottom: 8px;
+    }
+    .footer-nav-group ul li a {
+      color: #8492a6;
+      transition: color 0.2s;
+    }
+    .footer-nav-group ul li a:hover {
+      color: #ffffff;
+    }
+    .bottom-copyright {
+      text-align: center;
+      color: #4e5d78;
+      font-size: 11px;
+    }
+
+    /* 右侧固定悬浮条 */
+    .sidebar-sticky-bar {
+      position: fixed;
+      right: 0;
+      top: 45%;
+      width: 28px;
+      background-color: #2b6ce6;
+      color: #ffffff;
+      border-radius: 4px 0 0 4px;
+      padding: 12px 4px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.3;
+      cursor: pointer;
+      box-shadow: -2px 2px 8px rgba(0,0,0,0.15);
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 顶部导航栏 -->
+  <header class="header-nav">
+    <div class="header-container">
+      <div class="logo-section">
+        <div class="logo-wrapper">
+          <span class="logo-icon-circle"></span>
+          <span class="logo-text">多元智业</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <span class="nav-item active">首页</span>
+        <span class="nav-item">企业</span>
+        <span class="nav-item">产品</span>
+        <span class="nav-item">供需</span>
+        <span class="nav-item">驾驶舱</span>
+      </div>
+      <div class="user-section">
+        <span class="user-name">张敢敢</span>
+        <span class="logout-btn">退出</span>
+        <button class="publish-btn">发布需求</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 主视觉头部区域与精准搜索 -->
+  <section class="hero-section">
+    <div class="search-container">
+      <div class="search-bar">
+        <div class="search-dropdown">我企业</div>
+        <div class="search-input-cell">
+          <input type="text" placeholder="输入需求关键词">
+        </div>
+        <div class="search-btn-cell">
+          <button class="search-submit-btn">查一下</button>
+        </div>
+      </div>
+      <div class="hot-searches">
+        <span>热门搜索：</span>
+        <a href="#">湖北软件企业有哪些？</a>
+        <a href="#">数据决策分析相关产品</a>
+      </div>
+    </div>
+
+    <!-- 精确网格促销条 -->
+    <div class="top-cards-row">
+      <!-- 免费试用中心 -->
+      <div class="top-card-cell trial-center-card">
+        <div class="trial-title">
+          <svg viewBox="0 0 1024 1024"><path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z"></path></svg>
+          免费试用中心
+        </div>
+        <div class="trial-desc">60+款严选免费试用，服务期最长体验1个月</div>
+        <button class="trial-action-btn">立即前往</button>
+        <div class="trial-illustration"></div>
+      </div>
+
+      <!-- 卡片 1 -->
+      <div class="top-card-cell">
+        <div class="biz-card-header">
+          <span class="biz-title">金叶阳光</span>
+          <span class="tag-hot">hot</span>
+          <span class="tag-type-orange">重拟</span>
+        </div>
+        <div class="biz-subtitle">楚恒数智科技（武汉）有限公司</div>
+        <div class="biz-labels">
+          <span class="label-pill">提供评估</span>
+          <span class="label-pill">设备租赁</span>
+        </div>
+        <div class="biz-footer">
+          <span class="biz-loc">湖北</span>
+        </div>
+      </div>
+
+      <!-- 卡片 2 -->
+      <div class="top-card-cell">
+        <div class="biz-card-header">
+          <span class="biz-title">行政执法涉案物资可视化看板云平台</span>
+          <span class="tag-type-blue">国汉</span>
+        </div>
+        <div class="biz-subtitle">楚恒数智科技（武汉）有限公司</div>
+        <div class="biz-labels">
+          <span class="label-pill">提供评估</span>
+          <span class="label-pill">设备租赁</span>
+        </div>
+        <div class="biz-footer">
+          <span class="biz-loc">湖北</span>
+        </div>
+      </div>
+
+      <!-- 卡片 3 -->
+      <div class="top-card-cell">
+        <div class="biz-card-header">
+          <span class="biz-title">可视化数据服务</span>
+          <span class="tag-type-blue">国汉</span>
+        </div>
+        <div class="biz-subtitle">楚恒数智科技（武汉）有限公司</div>
+        <div class="biz-labels">
+          <span class="label-pill">提供评估</span>
+          <span class="label-pill">设备租赁</span>
+        </div>
+        <div class="biz-footer">
+          <span class="biz-price">30-40万元</span>
+          <span class="biz-loc">湖北</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 优秀企业推荐 -->
+  <section class="section-wrapper">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">优秀企业推荐</div>
+        <button class="more-link-btn">更多企业 &rarr;</button>
+      </div>
+
+      <div class="company-grid">
+        <!-- 企业卡片 1 -->
+        <div class="company-card">
+          <div class="comp-top-row">
+            <div class="comp-logo-box" style="background-color: #23c17e;"></div>
+            <span class="comp-status-badge status-active">经营中</span>
+          </div>
+          <div class="comp-name">楚恒数智科技（武汉）有限公司</div>
+          <div class="comp-tags">
+            <span class="tag-main">企业</span>
+            <span class="tag-sub">设备制造</span>
+            <span class="tag-sub">软件和信息技术服务业</span>
+          </div>
+          <div class="comp-meta-info">
+            <span class="comp-date">2021-07-09</span>
+            <span class="comp-addr">湖北省武汉市江岸区金桥大道6号</span>
+          </div>
+        </div>
+
+        <!-- 企业卡片 2 -->
+        <div class="company-card">
+          <div class="comp-top-row">
+            <div class="comp-logo-box" style="background-color: #3876f6;"></div>
+            <span class="comp-status-badge status-active">经营中</span>
+          </div>
+          <div class="comp-name">湖北吉青肥料科技有限公司</div>
+          <div class="comp-tags">
+            <span class="tag-main">企业</span>
+            <span class="tag-sub">农业机械</span>
+            <span class="tag-sub">物资研发制造和批发</span>
+          </div>
+          <div class="comp-meta-info">
+            <span class="comp-date">2021-07-09</span>
+            <span class="comp-addr">湖北省武汉市江岸区金桥大道6号</span>
+          </div>
+        </div>
+
+        <!-- 企业卡片 3 -->
+        <div class="company-card">
+          <div class="comp-top-row">
+            <div class="comp-logo-box" style="background-color: #23c17e;"></div>
+            <span class="comp-status-badge status-active">经营中</span>
+          </div>
+          <div class="comp-name">湖北新业建筑装饰工程有限公司</div>
+          <div class="comp-tags">
+            <span class="tag-main">企业</span>
+            <span class="tag-sub">建筑装潢</span>
+            <span class="tag-sub">装饰材质研发制造</span>
+          </div>
+          <div class="comp-meta-info">
+            <span class="comp-date">2021-07-09</span>
+            <span class="comp-addr">湖北省武汉市江岸区金桥大道6号</span>
+          </div>
+        </div>
+
+        <!-- 企业卡片 4 -->
+        <div class="company-card">
+          <div class="comp-top-row">
+            <div class="comp-logo-box" style="background-color: #ff9900;"></div>
+            <span class="comp-status-badge status-foreign">外资</span>
+          </div>
+          <div class="comp-name">武汉香格里大酒店有限公司</div>
+          <div class="comp-tags">
+            <span class="tag-main">外资</span>
+            <span class="tag-sub">销售礼品</span>
+            <span class="tag-sub">住宅装饰和装修设计</span>
+          </div>
+          <div class="comp-meta-info">
+            <span class="comp-date">2021-07-01</span>
+            <span class="comp-addr">湖北省武汉市江汉区建设大道700号</span>
+          </div>
+        </div>
+
+        <!-- 企业卡片 5 -->
+        <div class="company-card">
+          <div class="comp-top-row">
+            <div class="comp-logo-box" style="background-color: #23c17e;"></div>
+            <span class="comp-status-badge status-foreign">外资</span>
+          </div>
+          <div class="comp-name">湖北金叶阳光离壁型检测有限公司成</div>
+          <div class="comp-tags">
+            <span class="tag-main">外资</span>
+            <span class="tag-sub">检测服务</span>
+            <span class="tag-sub">医疗器械设备设计</span>
+          </div>
+          <div class="comp-meta-info">
+            <span class="comp-date">2021-07-01</span>
+            <span class="comp-addr">湖北省武汉市江汉区建设大道700号</span>
+          </div>
+        </div>
+
+        <!-- 企业卡片 6 -->
+        <div class="company-card">
+          <div class="comp-top-row">
+            <div class="comp-logo-box" style="background-color: #3876f6;"></div>
+            <span class="comp-status-badge status-foreign">外资</span>
+          </div>
+          <div class="comp-name">楚恒数智科技（武汉）有限公司</div>
+          <div class="comp-tags">
+            <span class="tag-main">外资</span>
+            <span class="tag-sub">销售礼品</span>
+            <span class="tag-sub">住宅装饰设计</span>
+          </div>
+          <div class="comp-meta-info">
+            <span class="comp-date">2021-07-01</span>
+            <span class="comp-addr">湖北省武汉市江汉区建设大道700号</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 商业快讯 -->
+  <section class="news-section-wrapper">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">商业快讯</div>
+        <button class="more-link-btn">更多快讯 &rarr;</button>
+      </div>
+
+      <div class="news-box-layout">
+        <!-- 左侧分类栏 -->
+        <div class="news-sidebar">
+          <div class="sidebar-menu-item active">全部</div>
+          <div class="sidebar-menu-item">政策解读</div>
+          <div class="sidebar-menu-item">行业动态</div>
+          <div class="sidebar-menu-item">市场公示</div>
+          <div class="sidebar-menu-item">企业动态</div>
+          <div class="sidebar-menu-item">展会活动</div>
+        </div>
+
+        <!-- 右侧快讯列表 -->
+        <div class="news-list-pane">
+          <!-- 列表 1 -->
+          <div class="news-item-row">
+            <div class="news-item-meta">
+              <span class="news-badge-primary">政策解读</span>
+              <span class="news-badge-secondary">重拟</span>
+              <span class="news-time">1日前发布</span>
+              <span>4364阅读</span>
+            </div>
+            <div class="news-title-text">国家发布烟草多元化企业的扶持政策。</div>
+            <div class="news-excerpt">监察改革等国家各部委近期进一步加大对传统烟草多元化转型的支持力度，国家局印发专门意见明确发布《关于推进烟草行业多元化企业高质量发展的指导意见》，明确提出到2027年...</div>
+          </div>
+
+          <!-- 列表 2 -->
+          <div class="news-item-row">
+            <div class="news-item-meta">
+              <span class="news-badge-orange">行业动态</span>
+              <span class="news-badge-secondary">重拟</span>
+              <span class="news-time">1日前发布</span>
+              <span>4364阅读</span>
+            </div>
+            <div class="news-title-text">烟草行业多元化转型加速</div>
+            <div class="news-excerpt">2026年烟草行业多元化改革进入深水区，各大烟草单位创新版本和融合步伐...</div>
+          </div>
+
+          <!-- 列表 3 -->
+          <div class="news-item-row">
+            <div class="news-item-meta">
+              <span class="news-badge-purple">汇率收益</span>
+              <span class="news-badge-secondary">重拟</span>
+              <span class="news-time">1日前发布</span>
+              <span>4364阅读</span>
+            </div>
+            <div class="news-title-text">11云产投集团与华为签署数字化转型战略合作协议</div>
+            <div class="news-excerpt">5月8日，云产投集团与华为技术有限公司在深圳签署数字化战略合作协议。双方将在企业信息化建设、智能制造等领域展开深度联合、框架协议。华为将依托在云计算、人工智能、5G等领域的全栈优势，为云产投集团提供完整的数字化转型解决方案，项目总额预估过亿元...</div>
+          </div>
+
+          <!-- 列表 4 -->
+          <div class="news-item-row">
+            <div class="news-item-meta">
+              <span class="news-badge-primary">政策解读</span>
+              <span class="news-badge-secondary">重拟</span>
+              <span class="news-time">1日前发布</span>
+              <span>4364阅读</span>
+            </div>
+            <div class="news-title-text">国家发布烟草多元化企业的扶持政策。</div>
+            <div class="news-excerpt">最新政策表明国家将进一步加大对烟草多元化转型的支持力度，国家局印发专门意见明确发布《关于推进烟草行业多元化企业高质量发展的指导意见》，明确提出到2027年...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 安全合规的全国基础设施 -->
+  <section class="infra-section">
+    <div class="container">
+      <div class="infra-main-title">安全合规的全国基础设施</div>
+      <div class="infra-counters">
+        <div class="counter-item">
+          <div class="counter-num">1,286<span>&uarr;</span></div>
+          <div class="counter-lbl">入驻企业</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-num">3,856<span>&uarr;</span></div>
+          <div class="counter-lbl">产品服务</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-num">1,286<span>&uarr;</span></div>
+          <div class="counter-lbl">供需信息</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 页脚 Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-table">
+        <div class="footer-left-col">
+          <div class="footer-logo-row">
+            <div class="footer-logo-circle"></div>
+            多元智业
+          </div>
+          <div class="footer-intro-text">
+            赋能行业生态多元化数字转型生态平台，为企业解决需求缺口，为优秀服务商提供商业机会。
+          </div>
+          <div class="footer-links-row">
+            友情链接： <a href="#">腾讯企业数字化能力小系统</a> &nbsp;|&nbsp; <a href="#">中瑞数码科技</a> &nbsp;|&nbsp; <a href="#">如瑞科技研究院</a>
+          </div>
+        </div>
+        <div class="footer-right-col">
+          <div class="footer-nav-grid">
+            <div class="footer-nav-group">
+              <h4>平台导航</h4>
+              <ul>
+                <li><a href="#">企业广场</a></li>
+                <li><a href="#">产品中心</a></li>
+                <li><a href="#">供需大厅</a></li>
+                <li><a href="#">驾驶舱系统</a></li>
+              </ul>
+            </div>
+            <div class="footer-nav-group">
+              <h4>帮助支持</h4>
+              <ul>
+                <li><a href="#">使用指南</a></li>
+                <li><a href="#">常见问题</a></li>
+                <li><a href="#">意见反馈</a></li>
+                <li><a href="#">隐私协议</a></li>
+                <li><a href="#">广告管理</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-copyright">
+        &copy; 2026 多元智业平台 保留所有数字转型安全合规权
+      </div>
+    </div>
+  </footer>
+
+  <!-- 右侧悬浮窗 -->
+  <div class="sidebar-sticky-bar">
+    联<br>系<br>我<br>们
+  </div>
+
+</body>
+</html>
